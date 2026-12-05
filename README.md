@@ -94,6 +94,10 @@ Profiles come from K-means (K = 5) on age, sex, family, income, education, emplo
 
 ![Demographics table](output/figures/demographics_table.png)
 
+![Profiles in PCA and t-SNE space](output/figures/rev_profiles_pca_tsne.png)
+
+*PC1 is mostly insurance and income; the uninsured separate clearly, while the low-income mixed and public profiles overlap.*
+
 
 ---
 
@@ -360,6 +364,7 @@ done
 python code/18_age_race_dml.py        # age plots, age-group results, joint DML
 python code/19_demographics_table.py  # demographics table
 python code/20_summary_figures.py     # key-findings figure, demographics table figure
+python code/21_cluster_viz.py         # PCA / t-SNE of the 5 profiles
 python code/99_main_figures.py   # collects numbered main figures into output/main_figures/
 ```
 `03_unsupervised.py` takes profile names as a JSON argument (see its header). DML and SHAP-interaction scripts are compute-heavy.
