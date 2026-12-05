@@ -24,38 +24,15 @@
 
 ---
 
-## 📌 Results at a glance
+## 📌 Key findings
 
-<table>
-<tr>
-<td align="center" width="25%"><h2>$7,762</h2>mean annual spending<br/>per adult (2022)</td>
-<td align="center" width="25%"><h2>47%</h2>of all spending comes<br/>from the top 5% of adults</td>
-<td align="center" width="25%"><h2>−52%</h2>Black–White spending gap,<br/>fully adjusted</td>
-<td align="center" width="25%"><h2>R² 0.39</h2>best test fit (gradient boosting);<br/>OLS gets 0.37</td>
-</tr>
-</table>
+1. **Age differences are mostly health.** Adults 65+ spend 3× what 18–34s do, but only 1.2× at equal health.
+2. **Race gaps persist at equal health and similar income and coverage.** Black adults spend about 65% less and Hispanic adults about 73% less than White adults (typical spending, Double ML). The gaps narrow after 65 but remain.
+3. **Insurance matters most.** Uninsured adults spend about 96% less than high-income privately insured adults at equal health.
 
-<br/>
+![Spending by age](output/figures/rev_age_profiles.png)
 
-![Key findings vs literature](output/main_figures/figure_15_key_findings_vs_literature.png)
-
-<br/>
-
-### Five main findings
-
-1. **Much of the "who spends more" story is really about health.** Adults 65+ spend 3× what 18–34s do, but only **1.2×** at equal health. The publicly insured, older & lower-income profile drops from **$10.4k to $7.1k** once health is held fixed. Spending is also highly concentrated: the top 5% of adults account for **47%** of it.
-
-2. **Race gaps persist even with the same health and coverage.** With health, SES and access held fixed, Black adults spend **52%**, Hispanic adults **54%** and Asian adults **37%** less than White adults. Privately insured Black & Hispanic workers spend **$6.6k** vs **$9.1k** for privately insured White adults at equal health. The gaps narrow sharply at Medicare age (Black–White **−66% → −32%**).
-
-3. **Access to care is the biggest lever after illness.** Having a usual source of care is the **#2 predictor** of spending. Uninsured adults spend **$3.5k** even at equal health, less than half of any insured profile, and only **46%** had any spending at all.
-
-4. **Low spending does not mean low financial strain.** Among low-income adults, **25%** of White vs **12%** of Black/Hispanic adults pay more than 10% of income out of pocket. The publicly insured profile pays **6.4%** of family income out of pocket, twice the share for privately insured White adults (**3.2%**).
-
-5. **Who you are and your access to care predict most of spending, and fancy ML adds little.** Demographics + SES (incl. access) reach test R² **0.33**, about **85%** of the full model's **0.39**. Gradient boosting beats OLS by only 0.02 (0.39 vs 0.37), consistent with prior research.
-
-<sub>Profiles are from K-means (K = 6) on demographics + SES incl. access, with health excluded from clustering; K-means and a Gaussian mixture agree closely (ARI 0.95). The small near-poor profile (3%) is not interpreted.</sub>
-
-> ⚠️ Cross-sectional data: every estimate is a **conditional association, not a causal effect**.
+> ⚠️ Cross-sectional data: these are **associations, not causal effects**.
 
 ---
 

@@ -1,4 +1,4 @@
-"""18 — Revisions after Dec 4, 2026 comments.
+"""18 — Age, race and joint Double ML.
 (1) Spending vs continuous age: survey-weighted binned means on a log scale, by insurance type (private, Medicaid, Medicare,
     uninsured; Medicaid and Medicare NOT pooled) and by race.
 (2) Results by age group (18-34, 35-49, 50-64, 65+): health-adjusted spending by race and by profile.
