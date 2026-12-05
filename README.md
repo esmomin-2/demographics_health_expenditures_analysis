@@ -20,7 +20,7 @@
 
 ---
 
-**Contents:** [Key findings](#-key-findings) · [Demographics](#demographics-overall-and-by-k-means-profile) · [Pipeline](#-the-pipeline) · [Who spends more](#-who-spends-more) · [Race by age](#-race-gaps-by-age) · [Profiles](#-population-profiles-unsupervised-learning) · [Prediction](#-prediction-supervised-learning) · [Explainability](#-what-drives-the-predictions-explainability) · [Age, race & DML](#-age-race-and-joint-double-ml-profiles-built-without-race) · [Methods](#-methods-summary) · [Reproduce](#️-reproduce)
+**Contents:** [Key findings](#-key-findings) · [Literature](#-literature-what-is-known-what-is-not-and-what-this-project-adds) · [Demographics](#demographics-overall-and-by-k-means-profile) · [Pipeline](#-the-pipeline) · [Who spends more](#-who-spends-more) · [Race by age](#-race-gaps-by-age) · [Profiles](#-population-profiles-unsupervised-learning) · [Prediction](#-prediction-supervised-learning) · [Explainability](#-what-drives-the-predictions-explainability) · [Age, race & DML](#-age-race-and-joint-double-ml-profiles-built-without-race) · [Methods](#-methods-summary) · [Reproduce](#️-reproduce)
 
 ---
 
@@ -35,6 +35,19 @@
 ![Key findings](output/main_figures/figure_15_key_findings.png)
 
 > ⚠️ Cross-sectional data: these are **associations, not causal effects**.
+
+---
+
+## 📚 Literature: what is known, what is not, and what this project adds
+
+| What is known | What is not known | What this project adds |
+|---|---|---|
+| Spending is highly concentrated: the top 5% of people account for about half of it (AHRQ MEPS Statistical Briefs). | Most race-gap estimates adjust for health with simple linear controls, so part of the gap could come from modeling health too crudely. | **Flexible health adjustment.** Double ML (Chernozhukov et al. 2018) adjusts for health with LASSO and random forests. The race gaps barely change, so they are not an artifact of crude health controls. |
+| White adults spend more per person than Black, Hispanic and Asian adults (Dieleman et al. 2021, *JAMA*; Dickman et al. 2022, *JAMA Netw Open*). | Studies rarely separate race from the income and coverage profile a person belongs to, and rarely ask how the gap changes with age. | **Race separated from SES and access.** Profiles are built without race, and race enters as its own term. Gaps are then estimated within four age groups. They narrow after 65 but remain. |
+| How large a disparity is depends on which controls count as "need" (McGuire et al. 2006; Cook et al. 2012). | Population segmentation studies cover only high-cost or high-need patients (Joynt Figueroa et al. 2017; Hayes et al. 2016). | **Whole-population profiles.** K-means profiles of all U.S. adults, each with a demographic description, compared at equal health. |
+| Using cost as a stand-in for need builds racial bias into algorithms (Obermeyer et al. 2019, *Science*). | Little evidence from post-pandemic (2022) data. | **An update to 2022.** Results use MEPS 2022 with full survey weights. |
+
+Full annotated review with citation checks: [`output/literature_review.md`](output/literature_review.md)
 
 ---
 
@@ -296,7 +309,6 @@ Double ML (DML) first uses an ML model to remove everything health can explain f
 | Double ML | Partially linear model on profile vs reference, health as flexible controls; 5-fold cross-fitting × 3 repeats; LASSO, RF, XGBoost |
 | Loss tuning | \|y − x′θ\|<sup>a</sup> with a chosen by CV (a = 1 LAD ↔ a = 2 OLS) |
 
-Literature comparison with verified citations: [`output/literature_review.md`](output/literature_review.md)
 
 <br/>
 
