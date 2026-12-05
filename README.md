@@ -32,7 +32,7 @@
 
 ![Spending by age](output/figures/rev_age_profiles.png)
 
-![Key findings vs literature](output/main_figures/figure_15_key_findings_vs_literature.png)
+![Key findings](output/main_figures/figure_15_key_findings.png)
 
 > ⚠️ Cross-sectional data: these are **associations, not causal effects**.
 
@@ -79,28 +79,7 @@ flowchart LR
 
 Profiles come from K-means (K = 5) on age, sex, family, income, education, employment and access to care. **Race and health are not used to build them.** Survey-weighted.
 
-| | All adults | High-income private | Middle-income private | Low-income mixed | Public, older & poor | Uninsured |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| Share of adults | 100% | 40% | 24% | 10% | 19% | 8% |
-| N (unweighted) | 17,387 | 5,907 | 3,758 | 1,977 | 4,398 | 1,347 |
-| Age, mean | 48.1 | 46.8 | 42.9 | 50.9 | 59.7 | 39.5 |
-| Age 65+ | 23% | 15% | 13% | 34% | 54% | 1% |
-| Female | 51% | 48% | 51% | 57% | 59% | 40% |
-| NH White | 61% | 70% | 57% | 56% | 58% | 37% |
-| NH Black | 12% | 9% | 15% | 15% | 14% | 11% |
-| Hispanic | 18% | 11% | 19% | 22% | 18% | 44% |
-| NH Asian | 7% | 8% | 5% | 4% | 7% | 4% |
-| Married | 50% | 66% | 46% | 36% | 37% | 37% |
-| Education, mean years | 13.6 | 14.8 | 13.5 | 12.6 | 12.5 | 12.0 |
-| Employed | 68% | 83% | 81% | 51% | 22% | 76% |
-| Income < 200% FPL | 25% | 0% | 9% | 100% | 53% | 44% |
-| Private insurance | 67% | 97% | 90% | 50% | 9% | 0% |
-| Public only | 25% | 3% | 10% | 50% | 91% | 0% |
-| Uninsured | 8% | 0% | 0% | 0% | 0% | 100% |
-| Usual source of care | 70% | 74% | 66% | 74% | 78% | 29% |
-| Fair/poor health | 12% | 7% | 10% | 18% | 24% | 9% |
-| Chronic conditions, mean | 1.0 | 0.8 | 0.8 | 1.2 | 1.6 | 0.4 |
-| **Mean spending** | **$7,762** | $7,949 | $6,156 | $9,063 | $11,359 | $1,278 |
+![Demographics table](output/figures/demographics_table.png)
 
 
 ---
@@ -355,6 +334,7 @@ for s in 02_descriptives 03_unsupervised 04_supervised 05_inference 06_knn 08_fo
 done
 python code/18_age_race_dml.py        # age plots, age-group results, joint DML
 python code/19_demographics_table.py  # demographics table
+python code/20_summary_figures.py     # key-findings figure, demographics table figure
 python code/99_main_figures.py   # collects numbered main figures into output/main_figures/
 ```
 `03_unsupervised.py` takes profile names as a JSON argument (see its header). DML and SHAP-interaction scripts are compute-heavy.

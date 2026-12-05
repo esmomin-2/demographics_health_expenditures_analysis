@@ -16,7 +16,7 @@ MAIN = [("f0_analysis_schematic", "figure_1_analysis_schematic"),
         ("knn_ses_only", "figure_12_knn_demographics_ses_only"),
         ("s_shap_beeswarm_main", "figure_13_shap_beeswarm"),
         ("i_dml_forest", "figure_14_dml_vs_ols"),
-        ("f9_key_findings", "figure_15_key_findings_vs_literature")]
+        ("f9_key_findings", "figure_15_key_findings")]
 for f in glob.glob(f"{M}/*.png"): os.remove(f)
 main_src = {a for a, _ in MAIN}
 for a, b in MAIN:
