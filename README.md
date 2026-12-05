@@ -228,7 +228,9 @@ Profiles come from K-means (K = 5) on age, sex, family, income, education, emplo
 
 ---
 
-## ⑦ Inference: Double ML on the profiles
+## ⑦ Inference: Double ML on the profiles (earlier version)
+
+> ℹ️ **Earlier approach, superseded by section ⑧.** Here each profile is compared with the reference profile one at a time, on the profile-plus-reference subsample, and the profiles include race. Section ⑧ estimates all K − 1 profile dummies in one model on the full sample, with race as its own term.
 
 *Does each profile's spending gap survive when health is adjusted for as flexibly as machine learning allows?*
 
@@ -283,6 +285,10 @@ Double ML (DML) first uses an ML model to remove everything health can explain f
 **Race by age group, health-adjusted.** Black and Hispanic adults spend less than White adults at every age; the dollar gap is small after 65.
 
 ![Race by age group](output/figures/rev_race_by_agegroup.png)
+
+**Profiles by age group, health-adjusted.** High-income privately insured adults spend the most at every age. Uninsured adults spend $1.3–4.1k before 65. At 65+ the insured profiles converge ($12–15k) as Medicare evens out coverage.
+
+![Profiles by age group](output/figures/rev_profile_by_agegroup.png)
 
 **Double ML.** One model with 4 profile dummies (reference: high-income private) and race dummies (reference: NH White); health adjusted flexibly with LASSO or random forest, 5-fold cross-fitting.
 
@@ -354,5 +360,8 @@ output/
 
 ## ⚠️ Caveats
 - Cross-sectional data → conditional associations only. Race is not a manipulable treatment; DML estimates are read descriptively.
+- **The adjusted race gap is not "the effect of race."** Income, insurance and access are partly downstream of race, so controlling for them removes part of a race gap. The adjusted gap is what remains among people with the same SES and coverage.
+- **Context: survival differs by race.** In 2022, life expectancy at birth was 72.8 years for non-Hispanic Black Americans vs 77.5 for non-Hispanic White Americans (NCHS, U.S. Life Tables 2022). Adults who reach 65 are a selected group, which may explain part of why the Black–White gap narrows after 65.
+- **Adults between profiles.** K-means puts every adult in exactly one profile, but some sit between profiles. For them the profile dummy is a noisy label that DML treats as known, so read the gaps for small or neighboring profiles with caution.
 - Health controls are coarse (no disability or severity measures).
 - Spending is self-reported and AHRQ-imputed; outcomes are modeled as log(1 + $).
