@@ -20,7 +20,7 @@
 
 ---
 
-**Contents:** [Key findings](#-key-findings) · [Demographics](#demographics-overall-and-by-k-means-profile) · [Pipeline](#-the-pipeline) · [Who spends more](#-who-spends-more) · [Race & burden](#-race-income-and-out-of-pocket-burden) · [Profiles](#-population-profiles-unsupervised-learning) · [Prediction](#-prediction-supervised-learning) · [Explainability](#-what-drives-the-predictions-explainability) · [Age, race & DML](#-age-race-and-joint-double-ml-profiles-built-without-race) · [Methods](#-methods-summary) · [Reproduce](#️-reproduce)
+**Contents:** [Key findings](#-key-findings) · [Demographics](#demographics-overall-and-by-k-means-profile) · [Pipeline](#-the-pipeline) · [Who spends more](#-who-spends-more) · [Race by age](#-race-gaps-by-age) · [Profiles](#-population-profiles-unsupervised-learning) · [Prediction](#-prediction-supervised-learning) · [Explainability](#-what-drives-the-predictions-explainability) · [Age, race & DML](#-age-race-and-joint-double-ml-profiles-built-without-race) · [Methods](#-methods-summary) · [Reproduce](#️-reproduce)
 
 ---
 
@@ -65,7 +65,7 @@ flowchart LR
 |---|---|
 | **Source** | AHRQ **MEPS Household Component, 2022 Full-Year Consolidated File (HC-243)** |
 | **Sample** | Adults 18+ with a positive person weight — **17,387** |
-| **Outcomes** | Total spending (`TOTEXP22`), out-of-pocket (`TOTSLF22`), any spending, top-10% high-cost user, family OOP burden > 10% of income |
+| **Outcomes** | Total spending (`TOTEXP22`), modeled as log(1 + $); any spending; top-10% high-cost user |
 | **Survey design** | Person weights (`PERWT22F`), strata (`VARSTR`), PSUs (`VARPSU`) in every estimate |
 | **SES** | Income (% FPL), education, employment **and access to care** (insurance type, usual source of care) |
 | **Health** | Self-rated physical & mental health + clinical history: six diagnoses (diabetes, hypertension, heart disease, asthma, arthritis, cancer). Used as an adjustment layer, not as a grouping variable |
@@ -116,27 +116,7 @@ Profiles come from K-means (K = 5) on age, sex, family, income, education, emplo
 
 ---
 
-## ③ Race, income and out-of-pocket burden
-
-*Who pays, who is strained, and how the gaps change as controls are added.*
-
-<br/>
-
-<p align="center"><img src="output/main_figures/figure_5_oop_race_by_income.png" width="90%"/></p>
-
-> **Fig 5: Spending less is not the same as being under less financial strain.**
->
-> Among low-income adults (below 200% FPL), **25%** of White adults are in families paying more than 10% of income out of pocket, compared with **12%** of Black and Hispanic adults (health-adjusted).
-
-<br/>
-
-<p align="center"><img src="output/main_figures/figure_6_oop_race_gaps_nested_models.png" width="90%"/></p>
-
-> **Fig 6: Controls shrink the out-of-pocket race gaps but do not close them.**
->
-> Adding age, sex, income, insurance and health in turn shrinks the Hispanic–White gap from **−2.09 to −1.13** log points and the Black–White gap from **−1.57 to −1.12**. Both remain highly significant.
-
-<br/>
+## ③ Race gaps by age
 
 <p align="center"><img src="output/main_figures/figure_7_race_gap_interactions.png" width="90%"/></p>
 
@@ -248,7 +228,7 @@ Double ML (DML) first uses an ML model to remove everything health can explain f
 > **Fig 14: The profile gaps hold up under flexible health adjustment. DML lands almost exactly on the simple linear adjustment.**
 >
 > All three ML learners agree with each other and with OLS within a few percentage points, so the gaps are not an artifact of modelling health too simply.
-> - **Uninsured adults:** about **−98%** in total and **−94%** in out-of-pocket spending, and **45 pp** less likely to use any care, whichever method is used.
+> - **Uninsured adults:** about **−98%** in total spending and **45 pp** less likely to use any care, whichever method is used.
 > - **Privately insured Black & Hispanic workers:** **−79%** raw → **−75%** OLS → **−73 to −75%** DML. Health explains almost none of the gap.
 > - **Publicly insured, older & lower-income:** the raw gap is near zero (**−5%**) but becomes **about −52%** once health is held fixed. This group is much sicker, and at equal health it uses far less care.
 > - **Asian, higher-income:** **−71%** raw → **about −57%** after adjustment.
@@ -312,7 +292,7 @@ Double ML (DML) first uses an ML model to remove everything health can explain f
 | Unsupervised | PCA; K-means on demographics + SES incl. access (silhouette, K = 6) vs GMM & Ward (ARI); t-SNE, UMAP; raw vs health-adjusted profile spending |
 | Supervised | OLS, LASSO, Ridge, Elastic Net, KNN, RF, GBM, XGBoost, MLP; 80/20 split, 5-fold CV; two-part hurdle with Duan smearing; high-cost classifier |
 | Explainability | TreeSHAP, permutation SHAP (KNN), SHAP interactions, LMG R² decomposition, permutation importance |
-| Inference | Survey WLS with strata × PSU clustered SEs; nested models; race × moderator Wald tests |
+| Inference | Survey WLS with strata × PSU clustered SEs; race × moderator Wald tests |
 | Double ML | Partially linear model on profile vs reference, health as flexible controls; 5-fold cross-fitting × 3 repeats; LASSO, RF, XGBoost |
 | Loss tuning | \|y − x′θ\|<sup>a</sup> with a chosen by CV (a = 1 LAD ↔ a = 2 OLS) |
 
@@ -328,8 +308,8 @@ Literature comparison with verified citations: [`output/literature_review.md`](o
 pip install -r requirements.txt
 # data/h243.dta is included (also data/h243.zip); or download HC-243 from meps.ahrq.gov
 python code/01_prepare_data.py
-for s in 02_descriptives 03_unsupervised 04_supervised 05_inference 06_knn 08_focused_oop 09_shap_main \
-         12_drivers 13_pred_ses_vs_full 13b_plot_pred 14_interactions 14b_plot_interactions 00_schematic 10_key_findings; do
+for s in 02_descriptives 03_unsupervised 04_supervised 05_inference 06_knn 09_shap_main \
+         12_drivers 13_pred_ses_vs_full 13b_plot_pred 14_interactions 14b_plot_interactions 00_schematic; do
   python code/$s.py
 done
 python code/18_age_race_dml.py        # age plots, age-group results, joint DML
