@@ -361,7 +361,7 @@ output/
 ## ⚠️ Caveats
 - Cross-sectional data → conditional associations only. Race is not a manipulable treatment; DML estimates are read descriptively.
 - **The adjusted race gap is not "the effect of race."** Income, insurance and access are partly downstream of race, so controlling for them removes part of a race gap. The adjusted gap is what remains among people with the same SES and coverage.
-- **Context: survival differs by race.** In 2022, life expectancy at birth was 72.8 years for non-Hispanic Black Americans vs 77.5 for non-Hispanic White Americans (NCHS, U.S. Life Tables 2022). Adults who reach 65 are a selected group, which may explain part of why the Black–White gap narrows after 65.
+- **Context: survival differs by race.** In 2022, life expectancy at birth was 72.8 years for non-Hispanic Black Americans vs 77.5 for non-Hispanic White Americans (NCHS, [United States Life Tables, 2022](https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-02.pdf), NVSR 74(2), 2025). Adults who reach 65 are a selected group, which may explain part of why the Black–White gap narrows after 65.
 - **Adults between profiles.** K-means puts every adult in exactly one profile, but some sit between profiles. For them the profile dummy is a noisy label that DML treats as known, so read the gaps for small or neighboring profiles with caution.
 - Health controls are coarse (no disability or severity measures).
 - Spending is self-reported and AHRQ-imputed; outcomes are modeled as log(1 + $).
