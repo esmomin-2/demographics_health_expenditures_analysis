@@ -1,0 +1,80 @@
+spec,method,term,theta,se,p,pct,lo,hi
+Profiles only,Raw,"Middle-income, privately insured",-0.8007,0.0977,0.0,-55.0968,-62.9218,-45.6204
+Profiles only,Raw,"Low-income, mixed coverage",-0.1925,0.1224,0.1158,-17.5121,-35.1068,4.8531
+Profiles only,Raw,"Publicly insured, older & poor",0.324,0.1073,0.0025,38.2706,12.0386,70.6443
+Profiles only,Raw,Uninsured,-4.1365,0.1465,0.0,-98.4022,-98.801,-97.8708
+Profiles only,OLS + health,"Middle-income, privately insured",-0.876,0.0849,0.0,-58.3575,-64.74,-50.8197
+Profiles only,OLS + health,"Low-income, mixed coverage",-0.7648,0.111,0.0,-53.4566,-62.555,-42.1475
+Profiles only,OLS + health,"Publicly insured, older & poor",-0.693,0.0955,0.0,-49.9907,-58.5295,-39.6938
+Profiles only,OLS + health,Uninsured,-3.7914,0.1345,0.0,-97.7436,-98.2666,-97.0628
+Profiles only,DML-LASSO,"Middle-income, privately insured",-0.8352,0.0573,0.0,-56.6224,-61.2277,-51.47
+Profiles only,DML-LASSO,"Low-income, mixed coverage",-0.8221,0.0701,0.0,-56.051,-61.6952,-49.5752
+Profiles only,DML-LASSO,"Publicly insured, older & poor",-0.7525,0.0543,0.0,-52.8791,-57.6348,-47.5894
+Profiles only,DML-LASSO,Uninsured,-3.8896,0.0955,0.0,-97.9547,-98.304,-97.5334
+Profiles only,DML-RF,"Middle-income, privately insured",-0.8019,0.0572,0.0,-55.1543,-59.9098,-49.8348
+Profiles only,DML-RF,"Low-income, mixed coverage",-0.7919,0.0701,0.0,-54.7008,-60.5128,-48.0332
+Profiles only,DML-RF,"Publicly insured, older & poor",-0.716,0.0541,0.0,-51.1315,-56.0498,-45.6627
+Profiles only,DML-RF,Uninsured,-3.806,0.0962,0.0,-97.7763,-98.1583,-97.3149
+Profiles + race,Raw,"Middle-income, privately insured",-0.6111,0.0944,0.0,-45.7257,-54.8957,-34.6915
+Profiles + race,Raw,"Low-income, mixed coverage",0.0314,0.1133,0.782,3.1852,-17.3682,28.8509
+Profiles + race,Raw,"Publicly insured, older & poor",0.4929,0.1067,0.0,63.7114,32.8132,101.7978
+Profiles + race,Raw,Uninsured,-3.5759,0.1462,0.0,-97.201,-97.8985,-96.272
+Profiles + race,Raw,NH Black,-1.1452,0.111,0.0,-68.1852,-74.4078,-60.4496
+Profiles + race,Raw,Hispanic,-1.6747,0.1163,0.0,-81.2627,-85.0823,-76.465
+Profiles + race,Raw,NH Asian,-0.9853,0.1442,0.0,-62.6683,-71.8619,-50.4709
+Profiles + race,Raw,NH Other/Multi,-0.6645,0.2098,0.0015,-48.5459,-65.8954,-22.3707
+Profiles + race,OLS + health,"Middle-income, privately insured",-0.7254,0.0841,0.0,-51.585,-58.9415,-42.9105
+Profiles + race,OLS + health,"Low-income, mixed coverage",-0.5614,0.1077,0.0,-42.9577,-53.81,-29.5556
+Profiles + race,OLS + health,"Publicly insured, older & poor",-0.5064,0.0982,0.0,-39.7323,-50.2865,-26.9375
+Profiles + race,OLS + health,Uninsured,-3.4053,0.1362,0.0,-96.6803,-97.4582,-95.6642
+Profiles + race,OLS + health,NH Black,-1.0394,0.1027,0.0,-64.6339,-71.0811,-56.7494
+Profiles + race,OLS + health,Hispanic,-1.25,0.1072,0.0,-71.3507,-76.7789,-64.6535
+Profiles + race,OLS + health,NH Asian,-0.5634,0.1412,0.0001,-43.0755,-56.8376,-24.9256
+Profiles + race,OLS + health,NH Other/Multi,-0.5511,0.1938,0.0045,-42.3673,-60.5837,-15.7323
+Profiles + race,DML-LASSO,"Middle-income, privately insured",-0.6528,0.0562,0.0,-47.9436,-53.37,-41.8857
+Profiles + race,DML-LASSO,"Low-income, mixed coverage",-0.561,0.0687,0.0,-42.9344,-50.1241,-34.7083
+Profiles + race,DML-LASSO,"Publicly insured, older & poor",-0.477,0.0541,0.0,-37.9376,-44.1837,-30.9926
+Profiles + race,DML-LASSO,Uninsured,-3.348,0.0988,0.0,-96.4845,-97.1036,-95.7331
+Profiles + race,DML-LASSO,NH Black,-1.0633,0.0639,0.0,-65.4697,-69.5355,-60.8613
+Profiles + race,DML-LASSO,Hispanic,-1.3459,0.0632,0.0,-73.9687,-76.9994,-70.5386
+Profiles + race,DML-LASSO,NH Asian,-0.6556,0.0941,0.0,-48.0864,-56.8317,-37.5694
+Profiles + race,DML-LASSO,NH Other/Multi,-0.5652,0.1275,0.0,-43.1766,-55.7438,-27.0407
+Profiles + race,DML-RF,"Middle-income, privately insured",-0.6315,0.0562,0.0,-46.8222,-52.3645,-40.6351
+Profiles + race,DML-RF,"Low-income, mixed coverage",-0.544,0.0686,0.0,-41.9574,-49.2644,-33.598
+Profiles + race,DML-RF,"Publicly insured, older & poor",-0.4546,0.054,0.0,-36.5282,-42.9047,-29.4396
+Profiles + race,DML-RF,Uninsured,-3.3025,0.0992,0.0,-96.321,-96.9712,-95.5313
+Profiles + race,DML-RF,NH Black,-1.0424,0.0639,0.0,-64.7394,-68.889,-60.0363
+Profiles + race,DML-RF,Hispanic,-1.2987,0.0632,0.0,-72.7106,-75.8917,-69.1097
+Profiles + race,DML-RF,NH Asian,-0.6537,0.0941,0.0,-47.9892,-56.7485,-37.456
+Profiles + race,DML-RF,NH Other/Multi,-0.5381,0.1276,0.0,-41.6129,-54.5285,-25.0289
+Age 18-34,DML-LASSO,"Middle-income, privately insured",-0.6702,0.1296,0.0,-48.8374,-60.3181,-34.0351
+Age 18-34,DML-LASSO,"Low-income, mixed coverage",-0.6827,0.1945,0.0004,-49.4766,-65.4893,-26.0341
+Age 18-34,DML-LASSO,"Publicly insured, older & poor",-0.9266,0.1811,0.0,-60.4103,-72.2397,-43.54
+Age 18-34,DML-LASSO,Uninsured,-3.4907,0.176,0.0,-96.9522,-97.8416,-95.6964
+Age 18-34,DML-LASSO,NH Black,-1.3397,0.1661,0.0,-73.8066,-81.086,-63.7255
+Age 18-34,DML-LASSO,Hispanic,-1.4148,0.1359,0.0,-75.7033,-81.3833,-68.2904
+Age 18-34,DML-LASSO,NH Asian,-0.704,0.2184,0.0013,-50.5403,-67.7637,-24.1147
+Age 18-34,DML-LASSO,NH Other/Multi,-0.7175,0.2587,0.0056,-51.2032,-70.6138,-18.9713
+Age 35-49,DML-LASSO,"Middle-income, privately insured",-0.7933,0.111,0.0,-54.7654,-63.6082,-43.774
+Age 35-49,DML-LASSO,"Low-income, mixed coverage",-0.8676,0.17,0.0,-58.0042,-69.9056,-41.3963
+Age 35-49,DML-LASSO,"Publicly insured, older & poor",-1.0322,0.1728,0.0,-64.3763,-74.6108,-50.0161
+Age 35-49,DML-LASSO,Uninsured,-3.4373,0.18,0.0,-96.785,-97.7409,-95.4246
+Age 35-49,DML-LASSO,NH Black,-1.0649,0.1526,0.0,-65.5224,-74.4367,-53.4994
+Age 35-49,DML-LASSO,Hispanic,-1.4128,0.1305,0.0,-75.655,-81.1484,-68.5608
+Age 35-49,DML-LASSO,NH Asian,-0.5768,0.1701,0.0007,-43.8312,-59.7541,-21.6087
+Age 35-49,DML-LASSO,NH Other/Multi,-0.3295,0.2652,0.2141,-28.0681,-57.2251,20.9633
+Age 50-64,DML-LASSO,"Middle-income, privately insured",-0.6258,0.1021,0.0,-46.5173,-56.2203,-34.6638
+Age 50-64,DML-LASSO,"Low-income, mixed coverage",-0.6032,0.1465,0.0,-45.2938,-58.9463,-27.101
+Age 50-64,DML-LASSO,"Publicly insured, older & poor",-0.4486,0.1139,0.0001,-36.1464,-48.9262,-20.1686
+Age 50-64,DML-LASSO,Uninsured,-2.8663,0.1849,0.0,-94.309,-96.0394,-91.8226
+Age 50-64,DML-LASSO,NH Black,-0.8603,0.115,0.0,-57.6971,-66.2309,-47.0068
+Age 50-64,DML-LASSO,Hispanic,-1.262,0.1217,0.0,-71.6925,-77.6997,-64.0671
+Age 50-64,DML-LASSO,NH Asian,-0.5811,0.1639,0.0004,-44.0724,-59.4409,-22.8805
+Age 50-64,DML-LASSO,NH Other/Multi,-0.4712,0.2225,0.0342,-37.5755,-59.6428,-3.4417
+Age 65+,DML-LASSO,"Middle-income, privately insured",-0.1048,0.0898,0.243,-9.9487,-24.4759,7.373
+Age 65+,DML-LASSO,"Low-income, mixed coverage",-0.1533,0.0846,0.0699,-14.2139,-27.3203,1.256
+Age 65+,DML-LASSO,"Publicly insured, older & poor",-0.2064,0.0687,0.0027,-18.6453,-28.8891,-6.9257
+Age 65+,DML-LASSO,NH Black,-0.6629,0.0942,0.0,-48.4638,-57.1504,-38.0163
+Age 65+,DML-LASSO,Hispanic,-0.7823,0.1079,0.0,-54.2667,-62.9849,-43.4951
+Age 65+,DML-LASSO,NH Asian,-0.7906,0.1992,0.0001,-54.6441,-69.3064,-32.9776
+Age 65+,DML-LASSO,NH Other/Multi,-0.2661,0.2381,0.2637,-23.3654,-51.9429,22.206

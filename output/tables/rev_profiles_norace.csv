@@ -1,0 +1,26 @@
+,"High-income, privately insured","Low-income, mixed coverage","Middle-income, privately insured","Publicly insured, older & poor",Uninsured
+age,46.767,50.947,42.867,59.733,39.519
+female,0.483,0.573,0.509,0.587,0.399
+educ_yrs,14.752,12.586,13.458,12.511,12.042
+fam_size,2.815,2.766,3.0,2.449,3.397
+married,0.655,0.359,0.459,0.371,0.37
+employed,0.833,0.512,0.811,0.227,0.763
+has_usual_source,0.746,0.752,0.677,0.791,0.339
+pov_cat: High income,0.996,0.0,0.0,0.217,0.199
+pov_cat: Low income,0.0,1.0,0.0,0.0,0.207
+pov_cat: Middle income,0.0,0.0,0.912,0.255,0.357
+pov_cat: Near poor,0.0,0.0,0.034,0.116,0.057
+pov_cat: Poor (<100% FPL),0.004,0.0,0.054,0.411,0.18
+insurance: Any private,0.972,0.499,0.901,0.092,0.0
+insurance: Public only,0.028,0.501,0.099,0.908,0.0
+insurance: Uninsured,0.0,0.0,0.0,0.0,1.0
+region: Midwest,0.206,0.202,0.228,0.192,0.134
+region: Northeast,0.197,0.178,0.15,0.193,0.077
+region: South,0.345,0.391,0.41,0.367,0.584
+region: West,0.251,0.228,0.212,0.247,0.204
+weighted share,0.399,0.099,0.24,0.187,0.076
+n,5907.0,1977.0,3758.0,4398.0,1347.0
+share NH White,0.7,0.56,0.573,0.583,0.373
+share NH Black,0.086,0.147,0.154,0.144,0.108
+share Hispanic,0.106,0.215,0.189,0.175,0.444
+share NH Asian,0.083,0.042,0.052,0.066,0.038
