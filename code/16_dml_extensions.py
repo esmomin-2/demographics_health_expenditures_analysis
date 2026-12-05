@@ -33,7 +33,7 @@ def learner(n):
 def expand(X):
     X = X.copy()
     for c in ["age", "educ_yrs", "fam_size", "health_poor", "mental_poor"]: X[c + "_sq"] = X[c] ** 2
-    for a in ["age", "female"]:
+    for a in [c for c in ["age", "female"] if c in X.columns]:
         for b in list(X.columns):
             if b != a and not b.endswith("_sq"): X[f"{a}*{b}"] = X[a] * X[b]
     return X
