@@ -292,6 +292,33 @@ Double ML (DML) first uses an ML model to remove everything health can explain f
 
 **Double ML.** One model with 4 profile dummies (reference: high-income private) and race dummies (reference: NH White); health adjusted flexibly with LASSO or random forest, 5-fold cross-fitting.
 
+<details open>
+<summary><b>How the Double ML estimate works</b></summary>
+
+**Model.** Y = Σ<sub>k≠ref</sub> θ<sub>k</sub> D<sub>k</sub> + Σ<sub>r≠White</sub> γ<sub>r</sub> R<sub>r</sub> + g(H) + ε, where Y = log(1 + total $), D<sub>k</sub> are the 4 profile dummies, R<sub>r</sub> the 4 race dummies, and H is health.
+
+**Three steps.**
+
+1. **Remove what health predicts about spending:** Ỹ<sub>i</sub> = Y<sub>i</sub> − ℓ̂(H<sub>i</sub>). Ỹ is the "spending surprise": how much more or less adult *i* spends than their health alone predicts.
+2. **Remove what health predicts about group membership:** T̃<sub>ij</sub> = T<sub>ij</sub> − m̂<sub>j</sub>(H<sub>i</sub>), for each of the 8 dummies T<sub>j</sub>. Sicker people are more likely to be in some groups (e.g. publicly insured), so this strips that out.
+3. **Regress one surprise on the other:** θ̂ = (T̃′T̃)<sup>−1</sup>T̃′Ỹ. Each θ̂<sub>j</sub> is group *j*'s spending gap after removing everything health explains, holding the other groups fixed.
+
+**Reading it.** θ̂ is in log points; the % gap is 100(e<sup>θ̂</sup> − 1). For Black adults θ̂ = −1.04, about −65%.
+
+**How the nuisance functions ℓ̂ and m̂<sub>j</sub> are estimated.** Inputs H: self-rated physical and mental health (1–5) and six diagnosed conditions.
+
+| | LASSO | Random forest |
+|---|---|---|
+| Features | 8 health variables + squares of the two ratings + all pairwise interactions | The 8 health variables |
+| Tuning | Penalty chosen by 3-fold CV inside the training folds | 200 trees, depth ≤ 8, ≥ 20 adults per leaf, half the features per split |
+| Models per fold | 1 for Y + 1 per dummy = 9 | same |
+
+Cross-fitting: adults are split into 5 folds; the 9 models are fit on 4 folds and predict the held-out fold, so no adult's prediction uses their own data. This is repeated with 3 random splits and the median θ̂ is reported, with orthogonal-score (sandwich) standard errors.
+
+**Why not just OLS?** Same idea as OLS with controls (Frisch–Waugh–Lovell: partial out the controls, then regress what is left). The differences: health enters through flexible ML instead of a straight line, and cross-fitting stops overfitting from biasing θ̂.
+
+</details>
+
 ![Joint DML](output/figures/rev_dml_joint.png)
 
 | % gap in typical spending | Raw | DML (random forest) |
