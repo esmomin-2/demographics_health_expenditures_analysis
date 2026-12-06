@@ -1,6 +1,6 @@
 # Literature Review: Demographics and US Healthcare Expenditures
 
-*Prepared for ECON 442 research project (MEPS 2022, N = 17,387 adults, survey-weighted).*
+*Prepared for ECON 422 research project (MEPS 2022, N = 17,387 adults, survey-weighted).*
 
 **How the citations were checked.** Each entry is tagged:
 - **[V]**: I am confident of the authors, year, venue and main finding from well-established knowledge of the literature.

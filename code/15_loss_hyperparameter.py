@@ -1,4 +1,4 @@
-"""15 — Loss-function hyperparameter (ECON442 Sep 2 notes): choose a in |y - x'θ|^a by K-fold CV.
+"""15 — Loss-function hyperparameter (ECON422 Sep 2 notes): choose a in |y - x'θ|^a by K-fold CV.
 a = 1 -> LAD (conditional median), a = 2 -> OLS (conditional mean). Outcome log(1+total $); predictors = demographics, SES,
 access, health. Survey-weighted objective. CV criterion = validation MAE in log points (robust to the long tail) and MSE.
 Then compare race/age/sex gaps at a = 1 (median) vs a = 2 (mean)."""

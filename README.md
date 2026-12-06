@@ -14,7 +14,7 @@
 
 **Eshan Momin · Zach Etizioni · Amulya Arora**
 
-*ECON 442 · Machine Learning for Economics · Emory University · Fall 2026*
+*ECON 422 · Machine Learning for Economics · Emory University · Fall 2026*
 
 </div>
 

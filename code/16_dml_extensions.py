@@ -1,4 +1,4 @@
-"""16 — DML extensions (ECON442 Sep 23/28/30 notes). Partially linear model Y = θD + g(X) + U, 5-fold cross-fitting, R = 3
+"""16 — DML extensions (ECON422 Sep 23/28/30 notes). Partially linear model Y = θD + g(X) + U, 5-fold cross-fitting, R = 3
 repeats (median aggregation), residual-on-residual θ̂ with orthogonal-score SE.
 (a) Heterogeneity: θ̂ estimated separately for adults <65 and 65+ (mirrors notes' 'regions differ in response').
 (b) Nuisance-learner robustness: LASSO (expanded dictionary), random forest, XGBoost, neural net (MLP) — all listed in notes.
